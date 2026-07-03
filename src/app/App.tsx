@@ -64,7 +64,7 @@ const PROJECTS: Project[] = [
 const ACHIEVEMENTS: Achievement[] = [
   {
     year: "2026",
-    title: "Finalist — Deloitte Hacksplosion",
+    title: "Finalist (Team Lead) — Deloitte Hacksplosion",
     org: "Deloitte",
     detail: "Demonstrated advanced problem solving and technical implementation in a highly competitive national hackathon.",
     icon: Trophy,
@@ -80,19 +80,35 @@ const ACHIEVEMENTS: Achievement[] = [
   },
   {
     year: "2024",
-    title: "HackIndia (Spark 4) & More",
-    org: "Multiple Organizations",
-    detail: "Participant in HackIndia 2024. Finalist in Avinya 2.0 and Hackathon by Open Source Chandigarh (OSC).",
+    title: "Finalist — Avinya 2.0",
+    org: "Avinya",
+    detail: "Recognized for creative technical problem-solving in a fast-paced environment.",
     icon: Zap,
     color: "#34D399",
   },
   {
+    year: "2024",
+    title: "Finalist (Team Lead) — Open Source Chandigarh",
+    org: "OSC",
+    detail: "Led the team to finals with an innovative open-source project implementation.",
+    icon: Star,
+    color: "#F59E0B",
+  },
+  {
     year: "2023",
-    title: "Top Project Team — Tech Abhivyakti 2.0",
+    title: "Top Project Team (Team Lead) — Tech Abhivyakti 2.0",
     org: "Tech Abhivyakti",
     detail: "Recognized for outstanding innovation and teamwork in designing and delivering a creative technical solution.",
     icon: Trophy,
-    color: "#F59E0B",
+    color: "#EC4899",
+  },
+  {
+    year: "2024",
+    title: "Participant — HackIndia (Spark 4)",
+    org: "HackIndia",
+    detail: "Participated and collaborated on competitive problem solving.",
+    icon: Zap,
+    color: "#6366F1",
   },
 ];
 
@@ -667,6 +683,37 @@ export default function App() {
                 {tech}
               </span>
             ))}
+          </div>
+          {/* Certifications */}
+          <div className="mt-8">
+            <h3 className="text-sm font-semibold mb-4" style={{ color: "#9CA3AF" }}>Certifications</h3>
+            <div className="flex flex-wrap gap-2.5">
+              {["Blockchain for Financial Services", "Network Fundamentals", "IEEE English for Technical Professionals", "Cloud Computing & System Design Basics", "Nutanix Certified"].map(cert => (
+                <span
+                  key={cert}
+                  className="text-xs px-3.5 py-1.5 rounded-full font-medium transition-all duration-200 cursor-default"
+                  style={{
+                    color: "#D1D5DB",
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.color = "#8B5CF6";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(139,92,246,0.4)";
+                    (e.currentTarget as HTMLElement).style.background = "rgba(139,92,246,0.07)";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "0 0 16px rgba(139,92,246,0.15)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.color = "#D1D5DB";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+                    (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
+                  }}
+                >
+                  {cert}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
