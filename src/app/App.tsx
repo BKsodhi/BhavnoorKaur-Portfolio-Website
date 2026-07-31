@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { Github, Linkedin, Mail, ExternalLink, Code2, Download, ChevronRight, Trophy, Star, Zap, Database, Globe, Server, Layers } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Code2, Download, ChevronRight, Trophy, Star, Zap, Database, Globe, Server, Layers, CheckCircle2, X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Project {
@@ -412,6 +413,65 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Web3Forms State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [formData, setFormData] = useState<{
+    name: string;
+    email: string;
+    website: string;
+    services: string[];
+    projectType: string;
+    budget: string;
+    timeline: string;
+    notes: string;
+  }>({
+    name: "",
+    email: "",
+    website: "",
+    services: [],
+    projectType: "",
+    budget: "",
+    timeline: "",
+    notes: ""
+  });
+
+  const toggleService = (service: string) => {
+    setFormData(prev => ({
+      ...prev,
+      services: prev.services.includes(service)
+        ? prev.services.filter(s => s !== service)
+        : [...prev.services, service]
+    }));
+  };
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "23160e28-9d37-4401-89f4-7bba6e34e3f8",
+          ...formData
+        })
+      });
+      if (response.ok) {
+        setSubmitStatus("success");
+        setFormData({ name: "", email: "", website: "", services: [], projectType: "", budget: "", timeline: "", notes: "" });
+      } else {
+        setSubmitStatus("error");
+      }
+    } catch {
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
@@ -460,7 +520,7 @@ export default function App() {
             className="font-mono text-sm font-semibold tracking-wider transition-colors duration-200"
             style={{ color: "#22D3EE" }}
           >
-            BK<span style={{ color: "#8B5CF6" }}>.</span>dev
+            bksodhi<span style={{ color: "#8B5CF6" }}>.</span>tech
           </button>
 
           {/* Desktop links */}
@@ -812,64 +872,79 @@ export default function App() {
           className="absolute inset-0 pointer-events-none"
           style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(34,211,238,0.06) 0%, transparent 60%)" }}
         />
-        <div className="max-w-2xl mx-auto px-6 text-center relative">
-          <div className="mb-6">
-            <span className="text-xs font-mono tracking-widest uppercase px-3 py-1 rounded-full" style={{ color: "#22D3EE", background: "rgba(34,211,238,0.1)", border: "1px solid rgba(34,211,238,0.2)" }}>
-              04 — Let's Talk
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black mb-4 text-white">
-            Let's Build Something
-            <span style={{ color: "#22D3EE" }}> Great.</span>
-          </h2>
-          <p className="text-base mb-10 leading-relaxed" style={{ color: "#9CA3AF" }}>
-            Currently seeking 2027 SDE roles. I'm open to full-time positions, internships, and exciting side projects.
-          </p>
+        <div className="max-w-5xl mx-auto px-6 relative">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
 
-          {/* Social links */}
-          <div className="flex justify-center gap-5 mb-10">
-            {[
-              { icon: Mail, label: "Email", href: "mailto:sodhibhavnoor29@gmail.com", color: "#22D3EE" },
-              { icon: Github, label: "GitHub", href: "https://github.com/BKsodhi", color: "#D1D5DB" },
-              { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/bhavnoor-kaur-a192132ba", color: "#8B5CF6" },
-            ].map(social => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="group flex flex-col items-center gap-2 transition-all duration-200"
-                >
-                  <div
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300"
-                    style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: social.color }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLElement).style.background = social.color + "15";
-                      (e.currentTarget as HTMLElement).style.borderColor = social.color + "50";
-                      (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 20px ${social.color}25`;
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
-                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-                    }}
-                  >
-                    <Icon size={20} />
-                  </div>
-                  <span className="text-xs font-medium" style={{ color: "#6B7280" }}>{social.label}</span>
-                </a>
-              );
-            })}
+            {/* Left Column - Copy & Socials */}
+            <div>
+              <div className="mb-6">
+                <span className="text-xs font-mono tracking-widest uppercase px-3 py-1 rounded-full" style={{ color: "#22D3EE", background: "rgba(34,211,238,0.1)", border: "1px solid rgba(34,211,238,0.2)" }}>
+                  04 — Let's Talk
+                </span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black mb-6 text-white leading-tight">
+                Let's Build Something
+                <br /><span style={{ color: "#22D3EE" }}> Great.</span>
+              </h2>
+              <p className="text-lg mb-10 leading-relaxed max-w-md" style={{ color: "#9CA3AF" }}>
+                Currently seeking 2027 SDE roles. I'm open to full-time positions, internships, and exciting side projects. Fill out the form or drop an email!
+              </p>
+
+              {/* Social links */}
+              <div className="flex gap-4">
+                {[
+                  { icon: Mail, label: "Email", href: "mailto:sodhibhavnoor29@gmail.com", color: "#22D3EE" },
+                  { icon: Github, label: "GitHub", href: "https://github.com/BKsodhi", color: "#D1D5DB" },
+                  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/bhavnoor-kaur-a192132ba", color: "#8B5CF6" },
+                ].map(social => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      title={social.label}
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300"
+                      style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: social.color }}
+                      onMouseEnter={e => {
+                        (e.currentTarget as HTMLElement).style.background = social.color + "15";
+                        (e.currentTarget as HTMLElement).style.borderColor = social.color + "50";
+                        (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 20px ${social.color}25`;
+                        (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
+                      }}
+                      onMouseLeave={e => {
+                        (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+                        (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+                        (e.currentTarget as HTMLElement).style.boxShadow = "none";
+                        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                      }}
+                    >
+                      <Icon size={20} />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Column - CTA Button */}
+            <div className="flex justify-center md:justify-end items-center">
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="group relative px-8 py-5 rounded-2xl font-bold text-lg overflow-hidden transition-all hover:scale-105"
+                style={{ background: "rgba(34,211,238,0.1)", color: "#22D3EE", border: "1px solid rgba(34,211,238,0.4)" }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 opacity-0 group-hover:opacity-20 transition-opacity" />
+                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl blur-lg opacity-20 group-hover:opacity-50 transition-opacity" />
+                <span className="relative z-10 flex items-center gap-2">Initiate Collaboration <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" /></span>
+              </button>
+            </div>
           </div>
 
           {/* Divider */}
-          <div className="w-full h-px mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)" }} />
+          <div className="w-full h-px mt-20 mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)" }} />
 
           {/* Footer */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs" style={{ color: "#4B5563" }}>
-            <span className="font-mono">Currently seeking 2027 SDE roles.</span>
+            <span className="font-mono">Ready to build at scale.</span>
             <span>
               Designed & built by{" "}
               <span style={{ color: "#22D3EE" }}>Bhavnoor Kaur</span>
@@ -878,6 +953,230 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* ── Modal Overlay ── */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/80 backdrop-blur-md"
+              onClick={() => setIsModalOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 shadow-2xl"
+              style={{ background: "rgba(17,24,39,0.9)", border: "1px solid rgba(255,255,255,0.08)" }}
+            >
+              {/* Subtle glowing orb in background */}
+              <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+              
+              <button 
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors z-20"
+              >
+                <X size={24} />
+              </button>
+
+              <div className="relative z-10">
+                {submitStatus === "success" ? (
+                  <div className="text-center py-16">
+                    <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: "rgba(34,211,238,0.1)", color: "#22D3EE" }}>
+                      <CheckCircle2 size={32} />
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">Message Received.</h3>
+                    <p className="mb-10 text-gray-400">I will review your vision and get back to you shortly.</p>
+                    <button 
+                      onClick={() => { setSubmitStatus("idle"); setIsModalOpen(false); }}
+                      className="px-6 py-3 rounded-xl font-semibold transition-colors border hover:bg-cyan-500/10"
+                      style={{ borderColor: "rgba(34,211,238,0.4)", color: "#22D3EE" }}
+                    >
+                      Close Window
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="mb-8 pr-12">
+                      <h3 className="text-2xl font-bold text-white mb-2">Project Discovery</h3>
+                      <p className="text-sm text-gray-400">Tell me about your vision, and I'll get back to you with next steps.</p>
+                    </div>
+                    
+                    <form onSubmit={handleContactSubmit} className="flex flex-col gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Name</label>
+                          <input
+                            type="text"
+                            required
+                            value={formData.name}
+                            onChange={e => setFormData({ ...formData, name: e.target.value })}
+                            className="w-full bg-transparent border-b-2 py-2 outline-none transition-colors text-white"
+                            style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                            onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#22D3EE"}
+                            onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
+                            placeholder="e.g. Navpreet Kaur"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Email</label>
+                          <input
+                            type="email"
+                            required
+                            value={formData.email}
+                            onChange={e => setFormData({ ...formData, email: e.target.value })}
+                            className="w-full bg-transparent border-b-2 py-2 outline-none transition-colors text-white"
+                            style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                            onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#8B5CF6"}
+                            onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
+                            placeholder="hello@example.com"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Current Website URL (Optional)</label>
+                        <input
+                          type="text"
+                          value={formData.website}
+                          onChange={e => setFormData({ ...formData, website: e.target.value })}
+                          className="w-full bg-transparent border-b-2 py-2 outline-none transition-colors text-white"
+                          style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                          onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#22D3EE"}
+                          onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
+                          placeholder="e.g., https://yourbrand.com"
+                        />
+                      </div>
+
+                      {/* Services Needed (Checkboxes) */}
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>What do you need help with?</label>
+                        <div className="flex flex-col gap-3">
+                          {[
+                            "A brand-new custom website built from scratch",
+                            "Redesigning my current website (moving away from templates)",
+                            "Visual design & layout mockups (UI/UX)",
+                            "Smooth animations and cinematic storytelling layout"
+                          ].map(service => (
+                            <button
+                              key={service}
+                              type="button"
+                              onClick={() => toggleService(service)}
+                              className={`text-left text-sm px-4 py-3 rounded-xl border transition-all duration-300 ${formData.services.includes(service) ? 'bg-cyan-500/10 border-cyan-400 text-white shadow-[0_0_15px_rgba(34,211,238,0.2)]' : 'border-gray-700 hover:border-gray-500 text-gray-300 bg-transparent'}`}
+                            >
+                              {service}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Project Type (Radios) */}
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>Project Type / Scale</label>
+                        <div className="flex flex-col gap-3">
+                          {[
+                            "Single Landing Page / Portfolio",
+                            "Multi-Page Storytelling Website (e.g., About, Film, Tour Dates, Media)",
+                            "E-Commerce / Digital Store (Selling clothing, merchandise, or tickets)",
+                            "Custom Web Platform / App"
+                          ].map(type => (
+                            <label key={type} className="flex items-center gap-3 cursor-pointer group">
+                              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${formData.projectType === type ? 'border-purple-400' : 'border-gray-600 group-hover:border-gray-400'}`}>
+                                {formData.projectType === type && <div className="w-2.5 h-2.5 bg-purple-400 rounded-full" />}
+                              </div>
+                              <input 
+                                type="radio" 
+                                name="projectType" 
+                                value={type} 
+                                className="hidden"
+                                checked={formData.projectType === type}
+                                onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                              />
+                              <span className={`text-sm transition-colors ${formData.projectType === type ? 'text-white' : 'text-gray-400 group-hover:text-gray-300'}`}>{type}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Estimated Investment / Budget</label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.budget}
+                          onChange={e => setFormData({ ...formData, budget: e.target.value })}
+                          className="w-full bg-transparent border-b-2 py-2 outline-none transition-colors text-white"
+                          style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                          onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#8B5CF6"}
+                          onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
+                          placeholder="$ USD or ₹ INR"
+                        />
+                      </div>
+
+                      {/* Target Timeline (Radios) */}
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>Target Timeline</label>
+                        <div className="flex flex-col gap-3">
+                          {[
+                            "Flexible (Whenever it's ready and perfect)",
+                            "Within 30 to 45 Days",
+                            "Urgent / Need it launched soon"
+                          ].map(timeline => (
+                            <label key={timeline} className="flex items-center gap-3 cursor-pointer group">
+                              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${formData.timeline === timeline ? 'border-cyan-400' : 'border-gray-600 group-hover:border-gray-400'}`}>
+                                {formData.timeline === timeline && <div className="w-2.5 h-2.5 bg-cyan-400 rounded-full" />}
+                              </div>
+                              <input 
+                                type="radio" 
+                                name="timeline" 
+                                value={timeline} 
+                                className="hidden"
+                                checked={formData.timeline === timeline}
+                                onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                              />
+                              <span className={`text-sm transition-colors ${formData.timeline === timeline ? 'text-white' : 'text-gray-400 group-hover:text-gray-300'}`}>{timeline}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Additional Requirements & Font Preferences (Optional)</label>
+                        <textarea
+                          value={formData.notes}
+                          onChange={e => setFormData({ ...formData, notes: e.target.value })}
+                          className="w-full bg-transparent border-b-2 py-2 outline-none transition-colors text-white resize-none h-24"
+                          style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                          onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#22D3EE"}
+                          onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
+                          placeholder="e.g., Share any design style, font preferences, or specific ideas you have in mind..."
+                        />
+                      </div>
+                      
+                      {submitStatus === "error" && (
+                        <p className="text-sm text-red-400 mt-1">Something went wrong. Please try again or email me directly.</p>
+                      )}
+                      
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="mt-2 flex items-center justify-center gap-2 w-full py-4 rounded-xl font-bold transition-all disabled:opacity-70 group"
+                        style={{ background: "linear-gradient(135deg, #22D3EE, #8B5CF6)", color: "#0B1120" }}
+                      >
+                        {isSubmitting ? "Sending..." : "Send Message"}
+                      </button>
+                    </form>
+                  </>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
