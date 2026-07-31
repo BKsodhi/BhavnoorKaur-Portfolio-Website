@@ -1019,7 +1019,7 @@ export default function App() {
                             style={{ borderColor: "rgba(255,255,255,0.1)" }}
                             onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = "#22D3EE"}
                             onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)"}
-                            placeholder="e.g. Navpreet Kaur"
+                            placeholder="Name"
                           />
                         </div>
                         <div>
