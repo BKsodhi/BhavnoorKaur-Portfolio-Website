@@ -1009,7 +1009,7 @@ export default function App() {
                     <form onSubmit={handleContactSubmit} className="flex flex-col gap-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Name</label>
+                          <label className="block text-base font-bold mb-2 text-white">Name</label>
                           <input
                             type="text"
                             required
@@ -1023,7 +1023,7 @@ export default function App() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Email</label>
+                          <label className="block text-base font-bold mb-2 text-white">Email</label>
                           <input
                             type="email"
                             required
@@ -1039,7 +1039,7 @@ export default function App() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Current Website URL (Optional)</label>
+                        <label className="block text-base font-bold mb-2 text-white">Current Website URL (Optional)</label>
                         <input
                           type="text"
                           value={formData.website}
@@ -1054,7 +1054,7 @@ export default function App() {
 
                       {/* Services Needed (Checkboxes) */}
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>What do you need help with?</label>
+                        <label className="block text-base font-bold mb-4 text-white">What do you need help with?</label>
                         <div className="flex flex-col gap-3">
                           {[
                             "A brand-new custom website built from scratch",
@@ -1076,7 +1076,7 @@ export default function App() {
 
                       {/* Project Type (Radios) */}
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>Project Type / Scale</label>
+                        <label className="block text-base font-bold mb-4 text-white">Project Type / Scale</label>
                         <div className="flex flex-col gap-3">
                           {[
                             "Single Landing Page / Portfolio",
@@ -1103,7 +1103,7 @@ export default function App() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Estimated Investment / Budget</label>
+                        <label className="block text-base font-bold mb-2 text-white">Estimated Investment / Budget</label>
                         <input
                           type="text"
                           required
@@ -1119,7 +1119,7 @@ export default function App() {
 
                       {/* Target Timeline (Radios) */}
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-4" style={{ color: "#9CA3AF" }}>Target Timeline</label>
+                        <label className="block text-base font-bold mb-4 text-white">Target Timeline</label>
                         <div className="flex flex-col gap-3">
                           {[
                             "Flexible (Whenever it's ready and perfect)",
@@ -1145,7 +1145,7 @@ export default function App() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold tracking-widest uppercase mb-2" style={{ color: "#9CA3AF" }}>Additional Requirements & Font Preferences (Optional)</label>
+                        <label className="block text-base font-bold mb-2 text-white">Additional Requirements & Font Preferences (Optional)</label>
                         <textarea
                           value={formData.notes}
                           onChange={e => setFormData({ ...formData, notes: e.target.value })}
